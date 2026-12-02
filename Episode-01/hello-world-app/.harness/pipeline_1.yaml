@@ -3,21 +3,7 @@ pipeline:
     - steps:
         - name: build
           run:
-            script: "echo \"=== Building Hello World ===\"\r
-
-              cd Episode-01/hello-world-app\r
-
-              mvn clean package -q\r
-
-              echo \"\"\r
-
-              echo \"=== Running the App ===\"\r
-
-              java -jar target/hello-world-1.0.0.jar\r
-
-              echo \"\"\r
-
-              echo \"=== Pipeline Success! ===\""
+            script: pwd; ls -la; git remote -v; find /harness -name pom.xml
             shell: sh
           id: build
       name: dev
