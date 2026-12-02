@@ -29,7 +29,7 @@ pipeline:
 
               \r
 
-              \              cd /harness/Episode-01/hello-world-app\r
+              \              cd Episode-01/hello-world-app\r
 
               \r
 
