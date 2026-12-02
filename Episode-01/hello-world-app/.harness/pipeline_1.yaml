@@ -3,21 +3,22 @@ pipeline:
     - steps:
         - name: build
           run:
-            script: "echo \"=== Building Hello World ===\"\r
+            script: |
+              set -e
 
-              cd /Episode-01/hello-world-app\r
+              echo "=== Building Hello World ==="
 
-              mvn clean package -q\r
+              cd /harness/Episode-01/hello-world-app
 
-              echo \"\"\r
+              mvn clean package -q
 
-              echo \"=== Running the App ===\"\r
+              echo ""
+              echo "=== Running the App ==="
 
-              java -jar /target/hello-world-1.0.0.jar\r
+              java -jar target/hello-world-1.0.0.jar
 
-              echo \"\"\r
-
-              echo \"=== Pipeline Success! ===\""
+              echo ""
+              echo "=== Pipeline Success! ==="
           id: build
       name: dev
       id: dev
