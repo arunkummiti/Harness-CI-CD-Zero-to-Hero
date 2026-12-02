@@ -5,7 +5,7 @@ pipeline:
           run:
             script: "echo \"=== Building Hello World ===\"\r
 
-              cd Episode-01/hello-world-app\r
+              cd ../Episode-01/hello-world-app\r
 
               mvn clean package -q\r
 
@@ -13,7 +13,7 @@ pipeline:
 
               echo \"=== Running the App ===\"\r
 
-              java -jar target/hello-world-1.0.0.jar\r
+              java -jar ../target/hello-world-1.0.0.jar\r
 
               echo \"\"\r
 
