@@ -3,41 +3,18 @@ pipeline:
     - steps:
         - name: build
           run:
-            script: "set -e\r
-
-              \r
-
-              echo \"=== Building Hello World ===\"\r
-
-              \r
-
-              pwd\r
-
-              ls -la\r
-
-              \r
-
-              cd /harness/Episode-01/hello-world-app\r
-
-              \r
-
-              mvn clean package -q\r
-
-              \r
-
-              echo \"\"\r
-
-              echo \"=== Running the App ===\"\r
-
-              \r
-
-              java -jar target/hello-world-1.0.0.jar\r
-
-              \r
-
-              echo \"\"\r
-
-              echo \"=== Pipeline Success! ===\""
+            script: |
+              set -e
+              echo "=== Building Hello World ==="
+              pwd
+              ls -la
+              cd /harness/Episode-01/hello-world-app
+              mvn clean package -q
+              echo ""
+              echo "=== Running the App ==="
+              java -jar target/hello-world-1.0.0.jar
+              echo ""
+              echo "=== Pipeline Success! ==="
             shell: bash
           id: build
       name: dev
