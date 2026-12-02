@@ -2,21 +2,12 @@ pipeline:
   stages:
     - steps:
         - run:
-            script: "echo \"=== Building Hello World ===\"\r
-
-              cd Episode-01/hello-world-app\r
-
-              mvn clean package -q\r
-
-              echo \"\"\r
-
-              echo \"=== Running the App ===\"\r
-
-              java -jar target/hello-world-1.0.0.jar\r
-
-              echo \"\"\r
-
-              echo \"=== Pipeline Success! ===\""
+            script: set -e; echo "=== Cloning Repository ==="; git clone -b master
+              https://github.com/arunkummiti/Harness-CI-CD-Zero-to-Hero.git
+              /harness/source; cd /harness/source/Episode-01/hello-world-app;
+              echo "=== Building Hello World ==="; mvn clean package; echo "===
+              Running the App ==="; java -jar target/hello-world-1.0.0.jar; echo
+              "=== Pipeline Success! ==="
             shell: sh
           name: Build
           id: Build
